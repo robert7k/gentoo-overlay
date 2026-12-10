@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<upstream>
+		<remote-id type="github">ShayanAbbas1/dbdelve</remote-id>
+	</upstream>
+	<use>
+		<flag name="odbc">Support connecting to databases via ODBC</flag>
+	</use>
+</pkgmetadata>
