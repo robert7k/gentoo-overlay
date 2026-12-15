@@ -1,0 +1,35 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -98,9 +98,6 @@
+ # table-function API, through which `db::xlsx` adds `read_xlsx`. Its default
+ # features only add a prebuilt-library download that `bundled` has no use for.
+ duckdb = { version = "=1.20000.1", default-features = false, features = [
+-    "bundled",
+-    "parquet",
+-    "json",
+     "vtab",
+ ] }
+ # Spreadsheets for DuckDB's `read_xlsx` (`db::xlsx`): DuckDB's own excel
+--- a/src/db/duckdb.rs
++++ b/src/db/duckdb.rs
+@@ -44,20 +44,6 @@
+     schema_literals, terminated,
+ };
+ 
+-// Workaround for duckdb-rs#920, fixed upstream by #923 but unreleased past
+-// 1.20000.0: the bundled build links its extension autoregister archive after
+-// the libduckdb-sys rlib, so GNU ld (aarch64 Linux) has already passed the
+-// archive that defines `duckdb_register_static_extensions` when the reference
+-// shows up. Referencing it here, ahead of the rlib, pulls the loader in. Drop
+-// this once a release carries #923.
+-#[used]
+-static STATIC_EXTENSION_LOADER: unsafe extern "C" fn() -> std::ffi::c_int = {
+-    unsafe extern "C" {
+-        fn duckdb_register_static_extensions() -> std::ffi::c_int;
+-    }
+-    duckdb_register_static_extensions
+-};
+-
+ /// What an empty path means: a database held in memory, gone when the
+ /// connection closes. The files it reads stay where they are.
+ pub const IN_MEMORY: &str = ":memory:";

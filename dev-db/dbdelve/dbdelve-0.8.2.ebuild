@@ -1182,6 +1182,8 @@ CHECKREQS_DISK_BUILD="6G"
 
 DEPEND="
 	app-arch/zstd:=
+	>=dev-db/duckdb-2.0.0:=
+	>=dev-db/sqlite-3.53.2:3
 	media-libs/fontconfig
 	media-libs/freetype
 	x11-libs/libxcb:=
@@ -1195,6 +1197,10 @@ RDEPEND="
 	media-libs/vulkan-loader[X,wayland]
 "
 BDEPEND="virtual/pkgconfig"
+
+PATCHES=(
+	"${FILESDIR}/${P}-system-duckdb.patch"
+)
 
 QA_FLAGS_IGNORED="
 	usr/libexec/dbdelve/dbdelve
@@ -1219,6 +1225,10 @@ src_prepare() {
 
 src_configure() {
 	filter-lto
+	export DUCKDB_DOWNLOAD_LIB=0
+	export DUCKDB_STATIC=0
+	export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+	export SQLITE3_STATIC=0
 	export ZSTD_SYS_USE_PKG_CONFIG=1
 	cargo_src_configure
 }
